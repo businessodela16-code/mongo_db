@@ -1,0 +1,43 @@
+// Active: 1796164747851@@teste@null@sample_mflix
+// Active: 1795561402536@@cluster0.iibyxjv.mongodb.net@443@teste
+db("sample_mflix").collection("movies").find()
+
+db("sample_mflix").collection("movies").find(
+    {},
+    {
+        title: 1,
+        year: 1
+    }
+)
+
+db("sample_mflix").collection("movies").find({ year: 2000 })
+
+db("sample_mflix").collection("movies").find({ year: { $gt: 2010 } })
+
+db("sample_mflix").collection("movies").find({ genres: "Action" })
+
+db("sample_mflix").collection("movies").find({ runtime: { $gt: 120 } })
+
+db("sample_mflix").collection("movies").find({ "imdb.votes": { $gt: 10000 } })
+ 
+db("sample_mflix").collection("movies").find({ "tomatoes.viewer.rating": { $gt: 4 } })
+
+
+db("sample_mflix").collection("movies").find(
+  {},
+  { title: 1, genres: 1, "imdb.rating": 1, _id: 0 }
+)
+
+db("sample_mflix").collection("movies").find({ num_mflix_comments: {$gt: 2} })
+
+db("sample_mflix").collection("comments").find({ name: "Doreah"})
+
+db("sample_mflix").collection("comments").find().sort({ "imdb.rating": 1, year: 1 })
+
+
+db("sample_mflix").collection("movies").find({runtime: { $gte: 90, $lte: 120 }
+});
+
+db("sample_mflix").collection("movies").find({"awards.wins": { $gte: 1 } })
+
+db("sample_mflix").collection("movies").find({title: { $regex: "The" } })
